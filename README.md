@@ -4,7 +4,8 @@
 
 - **仓库地址**：<https://github.com/412312-ctrl/jianshi-copilot-vocational-education>
 - **技术关键词**：Python 标准库零依赖 · HTTP + SSE 流式输出 · LLM（DeepSeek / OpenAI 兼容接口）· Prompt Engineering · ReAct Agent 工作流 · 稀疏检索 RAG · 原生 HTML/CSS/JS
-- **运行门槛**：Python 3.10+（开发机 Python 3.13 实测通过；Render 运行时固定 Python 3.12）；**不配置任何 API Key 也能以「演示模式」离线完整运行**。
+- **运行门槛**：Python 3.10+（开发机 Python 3.13 / 3.14 实测通过；Render 使用平台 Python 3 运行时，项目零第三方依赖）；**不配置任何 API Key 也能以「演示模式」离线完整运行**。
+- **🌐 在线演示（Render 免费实例，已部署并通过公网验证）**：<https://jianshi-copilot.onrender.com> —— 打开即用；未配置大模型密钥时自动运行「演示模式」，教学设计 / 内容审核 / 考核量规 / 薄弱点诊断四大功能均可完整走通。免费实例闲置会休眠，首次打开可能等待约 30–60 秒冷启动。
 - **来源声明**：本项目是在开源项目 [Zhf0826/ScienceCopilot](https://github.com/Zhf0826/ScienceCopilot)（小学科学教师 AI 助手）基础上进行**二次开发**的职业教育版本，详见第八节《来源与二次开发说明》。
 
 ---
@@ -138,6 +139,8 @@
 jianshi-copilot-vocational-education/
 ├── README.md                       # 本文件（仓库首页中文说明）
 ├── .gitignore                      # 根级密钥 / Python 缓存 / 系统文件忽略规则
+├── render.yaml                     # ★ Render Blueprint（仓库根，一键部署实际读取的清单）
+├── render_start.py                 # ★ ASCII 启动器：自动定位中文子目录「项目源码」并启动 app.py
 ├── 从这里开始_请看我.docx            # 整个文件夹的使用说明（Word / WPS 可打开）
 ├── 面试作品集/                      # ★ 求职面试直接使用的材料
 │   ├── 01_先看我_面试导航.docx       # 作品集地图 + 讲述节奏 + 演示步骤
@@ -160,7 +163,7 @@ jianshi-copilot-vocational-education/
     ├── .gitignore
     ├── requirements.txt            # 零第三方依赖（文件内为说明注释）
     ├── runtime.txt                 # python-3.12（供云平台识别）
-    ├── render.yaml                 # Render 部署配置
+    ├── render.yaml                 # 子目录参考配置（一键 Blueprint 以仓库根 render.yaml 为准）
     ├── DEPLOY.md                   # 本地 / 真实模型 / Render 部署说明
     └── README.md                   # 源码层面的详细说明（原始版本，完整保留）
 ```
@@ -315,14 +318,41 @@ OK
 
 ## 九、部署到 Render
 
-`项目源码/render.yaml` 已提供 Render Web Service 配置（免费套餐、Python 运行时、零依赖构建、`python app.py` 启动、`/` 健康检查、自动注入 `PORT` / `HOST`）：
+### 9.1 已上线的演示地址
 
-1. 先将本仓库推送到你的 GitHub；
-2. 在 Render 新建 Web Service 并关联本仓库，Render 会自动读取 `render.yaml`；
-3. 如需真实模型，在 Render 环境变量中添加 `DEEPSEEK_API_KEY`（标记为 Secret）；不添加则保持演示模式；
-4. 更详细的本地 / 云端说明见 [`项目源码/DEPLOY.md`](项目源码/DEPLOY.md)。
+- **线上地址**：<https://jianshi-copilot.onrender.com>（Render 免费 Web Service，服务名 `jianshi-copilot`，Python 3 运行时，Oregon 区域，由根 Blueprint 托管，跟随 `main` 分支推送自动部署）。
+- **上线版本**：提交 `590f091`，部署耗时约 38 秒，控制台状态 Live。
+- **公网验收结果**：`/`、`/app.html`、`/styles.css`、`/app.js` 均返回 200；`GET /api/status` 返回 `"demo": true`；经公网对 `/api/design` 发起 POST，返回 `text/event-stream`，完整收到 `type=done` 结束事件，BOPPPS 成稿、RAG 课标/安全依据与安全检查均正常；并经多个境外外部节点（巴西、加拿大、德国、俄罗斯、美国）HTTP 200 验证匿名可访问。
 
-> 免费实例长时间无访问后可能休眠，首次打开稍慢属正常现象。
+### 9.2 为什么仓库根还有一个 render.yaml 和 render_start.py
+
+应用本体位于中文目录 `项目源码/` 内，而 Render Blueprint 的 `services[].rootDir` 字段只允许匹配正则 `^[A-Za-z0-9-_./ ]*$`，直接填写 `rootDir: 项目源码` 会被平台校验拒绝（报错 `RootDir must match re ...`）。为**不移动、不重命名原始中文目录**，在仓库根新增了两个文件：
+
+- 根 `render.yaml`：Render Blueprint 实际读取的部署清单。**不设置 `rootDir`**，构建命令为零依赖的 `echo`，启动命令为 `python render_start.py`，健康检查路径为 `/`，只显式设置 `HOST=0.0.0.0`；**`PORT` 由 Render 运行时自动注入，切勿在 yaml 中硬编码**。
+- 根 `render_start.py`：纯 ASCII 启动器。运行时自动扫描仓库根下含 `app.py` 的直接子目录（即 `项目源码/`），将其加入 `sys.path`、切换工作目录后以 `__main__` 方式执行 `app.py`，从而绕开平台对非 ASCII `rootDir` 的限制。
+- `项目源码/render.yaml`：随原始项目保留的**子目录参考配置**（其中 `PORT=8000` 等写法适用于手动把 Root Directory 设为该子目录的场景）；通过根 Blueprint 一键部署时，以上层根 `render.yaml` 与 `render_start.py` 为准。
+
+### 9.3 自己重新部署
+
+**方式 A：Blueprint 一键部署（推荐，与本次上线一致）**
+
+1. 将本仓库推送到你自己的 GitHub 账号；
+2. 打开 Render 控制台 **New → Blueprint**，选择该仓库（或直接访问 `https://dashboard.render.com/blueprint/new?repo=<你的仓库完整 Git 地址>`）；
+3. Blueprint Name 可填 `jianshi-copilot-blueprint`，Branch 选 `main`，Blueprint Path 留空（即读取仓库根 `render.yaml`），点击 **Deploy Blueprint**；
+4. 约 1 分钟后服务状态变为 **Live**，通过 `https://<服务名>.onrender.com` 访问。
+
+**方式 B：手动 New Web Service（不使用 Blueprint）**
+
+1. Render → **New → Web Service** → 选择本仓库；
+2. **Root Directory 留空**（不要填中文目录名）；Build Command 填 `echo skip`；Start Command 填 `python render_start.py`；Health Check Path 填 `/`；Instance Type 选 **Free**；
+3. 环境变量添加 `HOST=0.0.0.0`；**不要手动设置 `PORT`**（Render 自动注入）；
+4. 点击 **Create Web Service**，等待构建与健康检查通过。
+
+### 9.4 接入真实大模型（可选）
+
+在 Render 服务的 **Environment** 中添加 Secret 类型变量 `DEEPSEEK_API_KEY`（或改用 OpenAI 兼容接口时同时配置 `OPENAI_API_KEY`、`OPENAI_BASE_URL`、`OPENAI_MODEL`），保存后 Render 会自动重新部署。不配置密钥时，系统始终运行可完整操作的本地演示模式，接口返回中以 `"demo": true` 明确标识，不冒充真实模型结果。
+
+> 更详细的本地 / 云端说明另见 [`项目源码/DEPLOY.md`](项目源码/DEPLOY.md)。Render 免费实例长时间无访问会休眠，首次打开可能等待约 30–60 秒；免费额度与休眠策略以 Render 官方最新说明为准。
 
 ---
 
