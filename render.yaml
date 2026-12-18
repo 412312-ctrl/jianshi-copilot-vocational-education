@@ -1,26 +1,29 @@
 # ============================================================
-# Render Blueprint（仓库根入口）—— 匠师 Copilot · 职教教学设计助手
-# 说明：实际应用代码位于「项目源码」子目录，通过 rootDir 指定。
-# Render Dashboard → New → Blueprint 选择本仓库后会自动读取本文件。
+# Render Blueprint (repository root)
+# JiangShi Copilot - Vocational Education Teaching Design Assistant
+#
+# The application code is in the Chinese-named subdirectory, but
+# Render's Blueprint `rootDir` only accepts [A-Za-z0-9-_./ ] and
+# rejects non-ASCII paths. Therefore the ASCII launcher
+# `render_start.py` at the repo root locates and starts app.py.
+#
+# Dashboard -> New -> Blueprint -> select this repository.
 # ============================================================
 services:
   - type: web
     name: jianshi-copilot
     runtime: python
     plan: free
-    region: oregon            # 可选 oregon / frankfurt / singapore
-    rootDir: 项目源码
-    # 项目零第三方依赖，无需 pip 安装；保留显式构建步骤便于在日志中确认
+    region: oregon            # alternatives: frankfurt / singapore
     buildCommand: "echo 'zero-dependency: skip pip install'"
-    startCommand: "python app.py"
+    startCommand: "python render_start.py"
     healthCheckPath: /
     autoDeploy: true
     envVars:
       - key: HOST
         value: 0.0.0.0
-      # 注意：PORT 由 Render 运行时自动注入（通常为 10000），
-      # 不要在这里硬编码 PORT=8000，否则可能与平台端口探测不一致。
-      # 如需真实大模型，在 Render 控制台把 DEEPSEEK_API_KEY 标记为 Secret；
-      # 不配置时应用自动进入离线演示模式，访客仍可完整操作。
+      # PORT is injected by Render at runtime; do NOT hard-code it.
+      # Optional real LLM: add DEEPSEEK_API_KEY as a Secret in the
+      # Render dashboard. Without a key the app runs in offline demo mode.
       # - key: DEEPSEEK_API_KEY
       #   sync: false
