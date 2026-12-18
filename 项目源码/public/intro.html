@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>匠师 Copilot · 项目介绍</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">📐</span>
+        <div class="brand-text">
+          <h1>匠师 Copilot</h1>
+          <p>职教教学设计助手 · <span class="tag">LLM · Prompt · Agent · RAG</span></p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <a class="intro-link" href="/index.html">← 返回应用</a>
+      </div>
+    </header>
+
+    <article class="intro">
+      <section class="hero">
+        <h2>把职教方法论，装进一个会备课的 Agent</h2>
+        <p class="lead">
+          匠师 Copilot 是面向职业院校专业课教师的教学设计与评价助手——自动对齐专业教学标准、
+          内嵌 BOPPPS 与任务驱动教学法、评估实训安全、生成可打分的技能量规，
+          把四件高门槛的备课工作前置到生成与审核环节。
+        </p>
+        <a class="hero-cta" href="/index.html">打开工作台 →</a>
+      </section>
+
+      <p class="lead">
+        匠师 Copilot 把"职教备课"这件重复性高、专业门槛不低的工作，交给一个会规划、
+        会查教学标准、能评估实训安全的 AI Agent。它不是只会补全文本的聊天框，
+        而是由 <strong>LLM + Prompt Engineering + Agent 工作流 + 知识库 RAG</strong>
+        共同驱动的教学协作者。核心价值在于：把职教领域的方法论（BOPPPS、任务驱动、岗课赛证、
+        课程思政）固化为 Agent 的工作流，让通用大模型产出"懂职教"的结果。
+      </p>
+
+      <h2>我们要解决什么问题</h2>
+      <p>
+        职业院校专业课教师（尤其年轻教师、企业转岗教师）备课时常面临四件事：
+        ① 教学目标常写成"了解/掌握"，不可测量，导致教学与考核对不上；
+        ② 教学设计容易脱离真实岗位任务，学生学完不知道能干嘛；
+        ③ 技能考核缺乏可操作的评分量规，评分主观、标准不一；
+        ④ 实训涉及设备与用电，缺乏系统的安全评估与替代方案。
+        匠师 Copilot 用 AI 把这几件事前置到生成与审核环节自动完成，并让每一步都有依据可追溯。
+      </p>
+
+      <h2>AI 能力的四层设计</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>LLM</h3>
+          <p>OpenAI 兼容接口，默认 DeepSeek；负责最终的自然语言生成与推理。无密钥时自动进入演示模式。</p>
+        </div>
+        <div class="card">
+          <h3>Prompt Engineering</h3>
+          <p>角色 + 约束 + 固定【栏目】输出格式；系统提示词内嵌 BOPPPS 六环节与职教通则，保证结果结构化、可解析、懂专业。</p>
+        </div>
+        <div class="card">
+          <h3>Agent 工作流</h3>
+          <p>ReAct 风格循环：先规划，再按需调用检索与安全工具获取证据，最后综合作答；前端透明展示推理轨迹。</p>
+        </div>
+        <div class="card">
+          <h3>知识库 RAG</h3>
+          <p>稀疏检索 + 学段匹配的职教知识库（专业教学标准、BOPPPS、任务驱动、课程思政、实训安全），结果可追溯，离线可用。</p>
+        </div>
+      </div>
+
+      <h2>四大功能，覆盖备课全流程</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>01 · BOPPPS 教学设计</h3>
+          <p>导入/目标/前测/参与式学习/后测/总结六环节，参与式环节内嵌真实岗位任务，附教学法依据与课程思政融入点。</p>
+        </div>
+        <div class="card">
+          <h3>02 · 教学内容审核</h3>
+          <p>检测目标可测量性、岗位适配度与实训风险，给出问题等级、专业原因与推荐表达。</p>
+        </div>
+        <div class="card">
+          <h3>03 · 技能考核量规</h3>
+          <p>生成实训任务单 + 四级评分量规（含职业素养/安全维度）+ 配套练习，形成教学评闭环。</p>
+        </div>
+        <div class="card">
+          <h3>04 · 技能薄弱点诊断</h3>
+          <p>把高频错误转成变式题、辨析题与开放操作题，区分"真会"与"照做会"，并给教学建议。</p>
+        </div>
+      </div>
+
+      <h2>专业内核：为什么它"懂职教"</h2>
+      <p>
+        本产品的差异化不在技术栈，而在把职教方法论固化进产品逻辑：
+        <strong>教学设计</strong>遵循 BOPPPS 六环节并以参与式学习为核心；
+        <strong>任务设计</strong>锚定真实岗位典型工作任务，体现"做中学"；
+        <strong>评价体系</strong>用表现性评价量规，把职业素养与安全意识纳入维度；
+        <strong>育人目标</strong>自然融入课程思政与工匠精神，避免"两张皮"；
+        <strong>改革导向</strong>对标岗课赛证融通，让学习成果与岗位、证书、大赛衔接。
+        这些正是通用 AI 备课工具给不出、而职教教师真正需要的东西。
+      </p>
+
+      <h2>透明可信：不做黑盒生成</h2>
+      <p>
+        每一项结果都同时展示 <strong>Agent 推理轨迹</strong>（思考 → 调用工具 → 观察 → 作答）、
+        <strong>知识库来源卡片</strong>（为什么检索到这条依据）与 <strong>实训安全预案</strong>。
+        教师能看到结论是怎么来的，而不是被动接受一段生成文本——这对教学信任与课堂负责至关重要。
+      </p>
+
+      <h2>技术说明</h2>
+      <p>
+        服务端仅用 Python 标准库实现（http.server + SSE 流式），无需重型框架；
+        检索采用透明可追溯的稀疏检索，无需向量服务即可离线演示；
+        支持 DeepSeek / OpenAI 兼容接口，配置密钥后由模型生成更贴合输入的方案，
+        未配置时演示模式仍能完整跑通 Agent + RAG 流程，便于面试现场稳定展示。
+      </p>
+
+      <div class="intro-foot">
+        <p>匠师 Copilot · 职教教学设计助手 · 作品集演示项目</p>
+      </div>
+    </article>
+  </body>
+</html>

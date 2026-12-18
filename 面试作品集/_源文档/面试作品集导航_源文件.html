@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="docx-page-size" content="A4">
+<title>匠师 Copilot 面试作品集导航</title>
+<style>
+  :root{
+    --ff-body:"宋体","SimSun",serif;
+    --ff-head:"黑体","SimHei",sans-serif;
+    --fs-body:11pt; --fs-h1:22pt; --fs-h2:14pt; --fs-h3:12pt;
+    --fs-cover:30pt; --fs-cover-sub:15pt; --fs-small:10pt; --fs-note:10.5pt;
+    --color-text:#1a1d24; --color-muted:#4a5361; --color-brand:#1f7a5a;
+    --color-brand-light:#eaf5f0; --color-line:#d8e2dc; --color-code-bg:#f3f5f4;
+    --ff-code:"Consolas","Courier New",monospace;
+    --ink:var(--color-text); --sub:var(--color-muted); --brand:var(--color-brand); --brand-light:var(--color-brand-light); --line:var(--color-line);
+  }
+  @page { size: A4; margin: 2.0cm 2.0cm 2.0cm 2.0cm;
+    @top-center { content: "匠师 Copilot · 面试作品集导航"; }
+    @bottom-center { content: counter(page); } }
+  section[role="cover"] { page: cover; }
+  section[role="body"] { page: body; }
+  @page cover { @top-center { content: none; } @bottom-center { content: none; } }
+  body{font-family:var(--ff-body);font-size:var(--fs-body);color:var(--ink);line-height:1.6;}
+  h1,h2,h3{font-family:var(--ff-head);color:var(--ink);}
+  h1{font-size:var(--fs-h1);} h2{font-size:var(--fs-h2);margin-top:0.9em;margin-bottom:0.4em;border-left:4px solid var(--brand);padding-left:8px;}
+  h3{font-size:var(--fs-h3);margin-top:0.7em;margin-bottom:0.3em;}
+  p{margin:0.35em 0;text-indent:2em;} p.noindent{text-indent:0;}
+  ul,ol{margin:0.35em 0;padding-left:1.6em;} li{margin:0.12em 0;}
+  table{border-collapse:collapse;width:100%;margin:0.6em 0;font-size:var(--fs-small);}
+  th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;}
+  th{background:var(--brand-light);font-family:var(--ff-head);font-weight:bold;}
+  caption{font-family:var(--ff-head);font-size:var(--fs-note);margin-bottom:3px;text-align:left;}
+  .cover-title{font-family:var(--ff-head);font-size:var(--fs-cover);color:var(--brand);text-align:center;margin-top:5.5cm;text-indent:0;}
+  .cover-sub{font-size:var(--fs-cover-sub);text-align:center;color:var(--sub);margin-top:0.6cm;text-indent:0;}
+  .cover-meta{font-size:var(--fs-body);text-align:center;color:var(--sub);margin-top:4.0cm;text-indent:0;line-height:2;}
+  .note{background:var(--brand-light);border-left:4px solid var(--brand);padding:8px 12px;margin:0.6em 0;text-indent:0;font-size:var(--fs-note);}
+  .tag{font-family:var(--ff-head);color:var(--brand);}
+  code{font-family:var(--ff-code);font-size:var(--fs-note);background:var(--color-code-bg);padding:1px 4px;border-radius:3px;}
+</style>
+</head>
+<body>
+
+<section role="cover">
+  <p class="cover-title">面试作品集导航</p>
+  <p class="cover-sub">匠师 Copilot · 职教教学设计助手</p>
+  <p class="cover-meta">
+    打开文件先读这一页 · 3 分钟讲清项目 · 现场演示零失误<br>
+    适用岗位：AI 产品运营 / AI 应用运营 / AI 产品助理 / Agent 应用实习
+  </p>
+</section>
+
+<section role="body" data-page-restart="1">
+
+  <h2>一、这套材料包含什么</h2>
+  <div class="note">整个文件夹就是你的作品集。<strong>面试前只要打开「面试作品集」这个文件夹</strong>，按下面编号顺序看一遍即可。</div>
+  <table>
+    <caption>表 1　文件清单与使用时机</caption>
+    <thead><tr><th>编号 / 文件</th><th>是什么</th><th>什么时候用</th></tr></thead>
+    <tbody>
+      <tr><td><strong>01 先看我_面试导航</strong>（本文件）</td><td>作品集地图 + 讲稿节奏 + 演示步骤</td><td>面试前 10 分钟快速过一遍</td></tr>
+      <tr><td><strong>02 现场展示 PPT</strong></td><td>10 页作品展示，投屏给面试官看</td><td>面试中"介绍你的项目"环节</td></tr>
+      <tr><td><strong>03 项目设计说明书</strong></td><td>完整设计文档：痛点、架构、方法论、测试</td><td>面试官深挖细节时翻对应章节</td></tr>
+      <tr><td><strong>04 面试讲解要点</strong></td><td>30 秒讲稿、STAR、三大亮点、高频问答</td><td>面试前背诵 + 被追问时速查</td></tr>
+      <tr><td><strong>05 演示截图</strong></td><td>首页、工作台生成结果两张实拍图</td><td>无法现场演示时替代展示</td></tr>
+      <tr><td>源码（项目根目录 .py 文件 + kb/public/tests）</td><td>可运行的产品本体与知识库</td><td>现场演示 / 证明"真的做出来了"</td></tr>
+    </tbody>
+  </table>
+
+  <h2>二、一句话定位（40 秒讲稿）</h2>
+  <p>"我做了一个叫匠师 Copilot 的职教教学设计助手，面向职业院校专业课教师。它把 BOPPPS、任务驱动、课程思政这些职教方法论固化进一个 AI Agent，帮老师完成教学设计、内容审核、技能量规、薄弱点诊断全流程，而且每一步的依据都展示出来。我用 LLM + Agent 工作流 + 知识库 RAG 实现，零依赖、可离线演示，配了 25 个测试。它最特别的地方是——<strong>壁垒不在技术，在我把教育专业判断变成了产品规则</strong>。"</p>
+
+  <h2>三、面试 3 分钟的讲述节奏</h2>
+  <table>
+    <caption>表 2　时间分配与要点</caption>
+    <thead><tr><th>时间</th><th>讲什么</th><th>要点</th></tr></thead>
+    <tbody>
+      <tr><td>0:00–0:30</td><td>一句话定位 + 一个具体痛点</td><td>别铺垫，直接说"给谁用、解决什么问题"</td></tr>
+      <tr><td>0:30–1:30</td><td>四大功能 + 现场演示一个</td><td>边演示边指读依据卡片、推理轨迹、岗位任务</td></tr>
+      <tr><td>1:30–2:20</td><td>三大亮点（专业方法论产品化 / 透明可信 / 零依赖可演示）</td><td>每个亮点一句话 + 一个证据</td></tr>
+      <tr><td>2:20–3:00</td><td>技术架构一句话 + 来源说明 + 迭代方向</td><td>主动说清"借鉴架构、换专业内核"，显得诚实且专业</td></tr>
+    </tbody>
+  </table>
+
+  <h2>四、现场演示怎么跑（务必先自测一遍）</h2>
+  <ol>
+    <li>在项目根目录打开终端，运行：<code>python app.py</code>（无需安装任何依赖、无需密钥）；</li>
+    <li>浏览器打开：<code>http://localhost:8000</code>，先展示首页 30 秒；</li>
+    <li>进入工作台，选"BOPPPS 教学设计"，用默认的"高职 · 标志设计"案例，点生成；</li>
+    <li>重点指读：右侧依次出现的<strong>职教依据卡片 → 推理轨迹 → 岗位任务 → 课程思政融入点 → 最终教学设计</strong>；</li>
+    <li>再演示"教学内容审核"，输入"让学生了解 BOPPPS"，展示它如何指出目标不可测量并给出改写；</li>
+    <li>最后用"04 面试讲解要点"里的一页纸总结收尾。</li>
+  </ol>
+  <div class="note">演示模式无需 API Key，全程稳定。如果面试官追问技术细节，就顺着"依据卡片 → 推理轨迹 → 工具调用"的顺序展开，把话题引到你熟悉的教育产品逻辑上。若现场不方便启动服务，直接用「05 演示截图」替代。</div>
+
+  <h2>五、三个最可能被问到的问题（速答）</h2>
+  <p class="noindent"><span class="tag">Q1 和 ChatGPT 写教案有什么区别？</span>通用 AI 会写"了解/掌握"，不懂目标可测量、岗位锚定、量规分级、实训安全。我把这些专业规则固化进提示词和工作流，输出是可直接用的结构化成果，且每一步有依据。</p>
+  <p class="noindent"><span class="tag">Q2 这是你做的还是改的开源项目？</span>坦诚说：底层架构借鉴 ScienceCopilot 的四层设计与透明推理理念（MIT），但产品定位、四大功能、知识库、提示词、界面全部面向职教重构，是"取骨架、换内核"的二次创新，README 里已注明。</p>
+  <p class="noindent"><span class="tag">Q3 凭什么是你的项目？</span>我是职业技术教育专业背景，能把 BOPPPS、任务驱动、表现性评价这些方法论变成产品规则——这是纯技术背景的人做不出来的专业壁垒。</p>
+  <div class="note">更多追问（向量检索 vs 稀疏检索、Agent 与提示词区别、无密钥演示、迭代方向）见「04 面试讲解要点」第四节。</div>
+
+  <h2>六、面试前 3 分钟自检清单</h2>
+  <ul>
+    <li>☐ 项目能启动：<code>python app.py</code> 打开无报错；</li>
+    <li>☐ 默认演示案例"高职 · 标志设计"能一键生成完整结果；</li>
+    <li>☐ 30 秒自我介绍能不看稿讲完；</li>
+    <li>☐ 三大亮点各能说出一个证据；</li>
+    <li>☐ 开源来源与"二次创新"的说法能自然讲清；</li>
+    <li>☐ PPT 和两份文档都已是 WPS 可直接打开的 .pptx / .docx。</li>
+  </ul>
+
+</section>
+</body>
+</html>

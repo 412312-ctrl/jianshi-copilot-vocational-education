@@ -1,0 +1,47 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px' }}>
+  <Box style={{ width: '100%', height: '100%' }}>
+    <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 14, color: '#0E7A52', fontWeight: 'bold', letterSpacing: 2, marginBottom: 10 }}>04 · 专业内核</Text>
+    <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 36, color: '#16211C', fontWeight: 'bold' }}>它凭什么“懂职教”：六条方法论写进产品规则</Text>
+    <Box style={{ width: '100%', height: 1, background: '#CFE9DD', marginTop: 16, marginBottom: 28 }} />
+    <Box style={{ flexDirection: 'row', gap: 20, height: 450 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 20 }}>
+        {[
+          { icon: 'list-ol', t: 'BOPPPS 六环节', d: '导入—目标—前测—参与式学习—后测—总结，参与式学习为核心。' },
+          { icon: 'tasks', t: '任务驱动', d: '所有设计锚定真实岗位典型工作任务，体现“做中学”。' },
+          { icon: 'balance-scale', t: '表现性评价量规', d: '把技能水平转成可观察行为，纳入职业素养与安全维度。' },
+        ].map(item => (
+          <Box key={item.t} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 18, background: '#E8F5EF', borderRadius: 12, padding: '18px 22px' }}>
+            <Box style={{ width: 52, height: 52, background: '#FFFFFF', borderRadius: 10, justifyContent: 'center', alignItems: 'center' }}>
+              <FAIcon name={item.icon} style={{ fill: '#0E7A52', width: 26, height: 26 }} />
+            </Box>
+            <Box style={{ flex: 1 }}>
+              <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 20, color: '#16211C', fontWeight: 'bold', marginBottom: 4 }}>{item.t}</Text>
+              <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 16, color: '#4A5A52', lineHeight: 1.5 }}>{item.d}</Text>
+            </Box>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 20 }}>
+        {[
+          { icon: 'heart', t: '课程思政', d: '自然融入工匠精神、职业规范，避免说教“两张皮”。' },
+          { icon: 'certificate', t: '岗课赛证融通', d: '对标岗位标准、课程、技能大赛与职业证书的融通导向。' },
+          { icon: 'user-shield', t: '实训安全规则', d: '机械 / 用电 / 化学品 / 考核公平性规则，给处置与替代方案。' },
+        ].map(item => (
+          <Box key={item.t} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 18, background: '#E8F5EF', borderRadius: 12, padding: '18px 22px' }}>
+            <Box style={{ width: 52, height: 52, background: '#FFFFFF', borderRadius: 10, justifyContent: 'center', alignItems: 'center' }}>
+              <FAIcon name={item.icon} style={{ fill: '#0E7A52', width: 26, height: 26 }} />
+            </Box>
+            <Box style={{ flex: 1 }}>
+              <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 20, color: '#16211C', fontWeight: 'bold', marginBottom: 4 }}>{item.t}</Text>
+              <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 16, color: '#4A5A52', lineHeight: 1.5 }}>{item.d}</Text>
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 14 }}>
+      <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 13, color: '#8A968F' }}>匠师 Copilot · 面试作品展示</Text>
+      <Text style={{ fontFamily: 'Arial', fontSize: 13, color: '#8A968F' }}>07</Text>
+    </Box>
+  </Box>
+</Slide>

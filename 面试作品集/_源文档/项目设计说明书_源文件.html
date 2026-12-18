@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="docx-page-size" content="A4">
+<title>匠师 Copilot 项目设计说明书</title>
+<style>
+  :root{
+    --ff-body:"宋体","SimSun",serif;
+    --ff-head:"黑体","SimHei",sans-serif;
+    --fs-body:12pt;
+    --fs-h1:22pt;
+    --fs-h2:15pt;
+    --fs-h3:13pt;
+    --fs-cover:30pt;
+    --fs-cover-sub:16pt;
+    --fs-small:10.5pt;
+    --fs-note:11pt;
+    --color-text:#1a1d24;
+    --color-muted:#4a5361;
+    --color-brand:#1f7a5a;
+    --color-brand-light:#eaf5f0;
+    --color-line:#d8e2dc;
+    --ink:var(--color-text); --sub:var(--color-muted); --brand:var(--color-brand); --brand-light:var(--color-brand-light); --line:var(--color-line);
+  }
+  @page {
+    size: A4;
+    margin: 2.4cm 2.2cm 2.2cm 2.2cm;
+    @top-center { content: "匠师 Copilot · 职教教学设计助手"; }
+    @bottom-center { content: counter(page); }
+  }
+  section[role="cover"] { page: cover; }
+  section[role="body"] { page: body; }
+  @page cover {
+    @top-center { content: none; }
+    @bottom-center { content: none; }
+  }
+  body{font-family:var(--ff-body);font-size:var(--fs-body);color:var(--ink);line-height:1.75;}
+  h1,h2,h3,h4{font-family:var(--ff-head);color:var(--ink);}
+  h1{font-size:var(--fs-h1);}
+  h2{font-size:var(--fs-h2);margin-top:1.2em;margin-bottom:0.5em;border-left:4px solid var(--brand);padding-left:10px;}
+  h3{font-size:var(--fs-h3);margin-top:0.9em;margin-bottom:0.35em;}
+  p{text-indent:2em;margin:0.4em 0;}
+  p.noindent{text-indent:0;}
+  ul,ol{margin:0.4em 0;}
+  li{margin:0.15em 0;}
+  table{border-collapse:collapse;width:100%;margin:0.8em 0;font-size:var(--fs-small);}
+  th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;}
+  th{background:var(--brand-light);font-family:var(--ff-head);font-weight:bold;}
+  caption{font-family:var(--ff-head);font-size:var(--fs-note);margin-bottom:4px;text-align:left;}
+  .cover-title{font-family:var(--ff-head);font-size:var(--fs-cover);color:var(--brand);text-align:center;margin-top:5.5cm;text-indent:0;}
+  .cover-sub{font-size:var(--fs-cover-sub);text-align:center;color:var(--sub);margin-top:0.6cm;text-indent:0;}
+  .cover-tag{font-size:var(--fs-body);text-align:center;color:var(--brand);margin-top:0.4cm;text-indent:0;}
+  .cover-meta{font-size:var(--fs-body);text-align:center;color:var(--sub);margin-top:4.2cm;text-indent:0;line-height:2;}
+  .lead{font-size:var(--fs-body);color:var(--sub);text-indent:2em;}
+  .note{background:var(--brand-light);border-left:4px solid var(--brand);padding:10px 14px;margin:0.8em 0;text-indent:0;font-size:var(--fs-note);}
+  figure{margin:0.8em 0;text-align:center;}
+  figure img{max-width:100%;border:1px solid var(--line);}
+  figcaption{font-size:var(--fs-small);color:var(--sub);margin-top:4px;}
+</style>
+</head>
+<body>
+
+<section role="cover">
+  <p class="cover-title">匠师 Copilot</p>
+  <p class="cover-sub">职教教学设计助手</p>
+  <p class="cover-tag">LLM · Prompt Engineering · Agent · RAG</p>
+  <p class="cover-meta">
+    求职作品集 · 项目设计说明书<br>
+    面向职业院校专业课教师的教学设计与评价 Agent<br>
+    演示版本 v2.0
+  </p>
+</section>
+
+<section role="body" data-page-restart="1">
+
+  <h2>一、项目概述</h2>
+  <p>匠师 Copilot 是一个面向职业院校专业课教师的 AI 教学设计与评价助手。它把职业教育领域的方法论——BOPPPS 教学模式、任务驱动教学法、岗课赛证融通、课程思政与实训安全规范——固化进一个具备工具调用能力的 Agent，帮助教师完成「教学设计 → 内容审核 → 技能考核 → 薄弱点诊断」的完整备课闭环。</p>
+  <p class="lead">一句话定位：不是又一个会聊天的 AI，而是一个"懂职教、有依据、可追溯"的教学协作者。</p>
+  <div class="note">本项目是一次二次创新：底层架构借鉴开源项目 ScienceCopilot 的「LLM + Prompt + Agent + RAG」四层设计与透明推理理念，产品定位、功能、知识库、提示词、界面与文案全部面向职业教育场景重构，而非简单换皮。</div>
+
+  <h2>二、问题洞察</h2>
+  <p>职业院校专业课教师（尤其是青年教师、企业转岗教师）在备课时普遍面临四类高门槛问题，而通用 AI 工具与通用备课产品都没有真正解决：</p>
+  <table>
+    <caption>表 1　职教备课的四大痛点与现有方案的不足</caption>
+    <thead><tr><th>痛点</th><th>具体表现</th><th>通用 AI 为何解决不了</th></tr></thead>
+    <tbody>
+      <tr><td>目标不可测量</td><td>教案常写"了解/掌握 X"，教完无法判断是否达成，教学与考核对不上</td><td>通用 AI 会照着写同样的空泛目标，缺乏"建构性一致"的专业意识</td></tr>
+      <tr><td>脱离岗位任务</td><td>教学是孤立知识点，学生学完不知道能干什么，违背"做中学"</td><td>通用 AI 不懂典型工作任务与理实一体化的课程逻辑</td></tr>
+      <tr><td>考核主观</td><td>技能操作缺乏可打分量规，凭印象给分、标准不一</td><td>通用 AI 给的是描述性文字，不是可观察、分级的行为量规</td></tr>
+      <tr><td>实训安全风险</td><td>涉及设备、用电、化学品时缺乏系统评估与替代方案</td><td>通用 AI 不了解职教实训的安全规程与低风险替代路径</td></tr>
+    </tbody>
+  </table>
+  <p>核心洞察是：<strong>职教备课的门槛不在"生成文字"，而在"专业判断"</strong>——判断目标是否可测量、任务是否锚定岗位、量规是否可打分、实训是否安全。本项目的所有设计都围绕"把专业判断固化为产品能力"展开。</p>
+
+  <h2>三、产品方案与核心功能</h2>
+  <p>产品以四大功能覆盖备课全流程，每个功能都对应一类真实教学任务，并统一采用"先检索依据、再生成结果、全程展示推理"的交互范式。</p>
+  <table>
+    <caption>表 2　四大核心功能</caption>
+    <thead><tr><th>功能</th><th>教师输入</th><th>产品产出</th></tr></thead>
+    <tbody>
+      <tr><td>01 BOPPPS 教学设计</td><td>学段专业、课题、教学目标、课时、实训条件</td><td>六环节教学设计，参与式环节内嵌岗位任务，附教学法依据与课程思政融入点</td></tr>
+      <tr><td>02 教学内容审核</td><td>粘贴教案、讲稿或任务单</td><td>问题等级、专业原因、推荐表达，含目标可测量性与实训安全结论</td></tr>
+      <tr><td>03 技能考核量规</td><td>学段专业、课题、教学目标、方案要点</td><td>实训任务单 + 四级评分量规（含职业素养/安全维度）+ 配套练习</td></tr>
+      <tr><td>04 技能薄弱点诊断</td><td>课题、班级高频错误或学生原话</td><td>变式题、辨析题、开放操作题与针对性教学建议</td></tr>
+    </tbody>
+  </table>
+
+  <h2>四、技术架构</h2>
+  <p>系统采用四层 AI 能力架构，服务端仅用 Python 标准库实现，零第三方依赖，可在无网络、无密钥环境下完整演示。</p>
+  <table>
+    <caption>表 3　四层 AI 能力架构</caption>
+    <thead><tr><th>层次</th><th>实现</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td>LLM 层</td><td>OpenAI 兼容接口（默认 DeepSeek），无密钥时演示模式</td><td>自然语言生成与推理</td></tr>
+      <tr><td>Prompt 层</td><td>角色设定 + 约束条件 + 固定【栏目】输出格式，内嵌职教方法论</td><td>保证结果结构化、可解析、懂专业</td></tr>
+      <tr><td>Agent 层</td><td>ReAct 风格循环：规划 → 调用工具 → 观察 → 作答</td><td>按需检索证据，而非凭空生成</td></tr>
+      <tr><td>RAG 层</td><td>稀疏检索 + 学段匹配，职教课标与教学法知识库</td><td>让生成有据可依、结果可追溯、离线可用</td></tr>
+    </tbody>
+  </table>
+  <p>两个核心 Agent 工具：<strong>retrieve_teaching_kb</strong>（检索专业教学标准、BOPPPS、任务驱动、课程思政等教学法要点与常见误区）与 <strong>check_training_safety</strong>（检查机械、用电、化学品、考核公平性等实训风险，返回等级与低风险替代方案）。</p>
+  <p>服务入口以 Python 标准库 http.server 实现，接口采用 SSE（text/event-stream）流式返回，前端据此渐进展示 Agent 的推理轨迹，并带心跳保活以适配云端部署。</p>
+
+  <h2>五、专业内核：凭什么"懂职教"</h2>
+  <p>本产品的差异化不在技术栈，而在把职教方法论固化进产品逻辑。这也是本项目最能体现设计者教育专业背景的部分。</p>
+  <ul>
+    <li><strong>BOPPPS 六环节</strong>：导入—目标—前测—参与式学习—后测—总结，明确参与式学习为核心环节，前测后测对应目标形成闭环。</li>
+    <li><strong>任务驱动与做中学</strong>：所有教学设计锚定真实岗位典型工作任务，学生产出可交付成果。</li>
+    <li><strong>表现性评价量规</strong>：把技能水平转为可观察、可打分的分级行为描述，并把职业素养与安全意识纳入评分维度。</li>
+    <li><strong>课程思政自然融入</strong>：在规范操作、分组任务中培养工匠精神与责任意识，避免脱离专业的说教"两张皮"。</li>
+    <li><strong>岗课赛证导向</strong>：对标岗位标准、课程、技能大赛与职业证书的融通，让学习成果与就业升学衔接。</li>
+    <li><strong>实训安全底线</strong>：机械、用电、化学品、人机工效、考核公平性规则库，给出处置建议与低风险替代方案。</li>
+  </ul>
+
+  <h2>六、透明可信的产品设计</h2>
+  <p>每一项生成结果都同时展示三样东西，让教师看到结论是怎么来的，而不是被动接受一段生成文本：</p>
+  <ul>
+    <li><strong>Agent 推理轨迹</strong>：思考 → 调用工具 → 观察 → 作答，逐步展开；</li>
+    <li><strong>职教依据卡片</strong>：命中的课标/教学法要点、标准引文与命中关键词；</li>
+    <li><strong>实训安全预案</strong>：命中风险、处置建议与替代方案。</li>
+  </ul>
+  <p>此外提供"改一改"迭代（在上一版基础上定向优化）、一键复制、导出教案、打印、本地历史记录与反馈浮窗，形成可直接用于真实备课的产品体验。</p>
+
+  <figure>
+    <img src="C:/Users/17586/WorkBuddy/2026-12-17-15-42-49/职教教学设计助手/docs/工作台生成结果.png" alt="工作台生成 BOPPPS 教学设计的结果界面">
+    <figcaption>图 1　工作台生成 BOPPPS 教学设计：左侧职教参数表单，右侧依据卡片、推理轨迹与生成结果</figcaption>
+  </figure>
+
+  <h2>七、相对于开源底版的二次创新</h2>
+  <table>
+    <caption>表 4　从 ScienceCopilot 到匠师 Copilot 的重构</caption>
+    <thead><tr><th>维度</th><th>原版 ScienceCopilot</th><th>匠师 Copilot（本项目）</th></tr></thead>
+    <tbody>
+      <tr><td>目标用户</td><td>小学科学教师</td><td>职业院校专业课教师</td></tr>
+      <tr><td>核心功能</td><td>探究活动、内容审核、配套资源、迷思诊断</td><td>BOPPPS 设计、内容审核、技能考核量规、薄弱点诊断</td></tr>
+      <tr><td>知识库</td><td>小学科学课标 + 实验安全</td><td>职教教学标准 + BOPPPS/任务驱动/课程思政/岗课赛证 + 实训安全</td></tr>
+      <tr><td>提示词体系</td><td>面向小学科学课堂</td><td>全部按职教方法论重写，内嵌产教融合专业内核</td></tr>
+      <tr><td>界面与文案</td><td>科学实验主题</td><td>职教备课主题，全部重做</td></tr>
+    </tbody>
+  </table>
+  <p>这是一次"取架构骨架、换专业内核"的二次创新：保留了经过验证的 Agent 编排与透明推理产品理念，把一个通用教育助手重构为真正懂职教、能体现设计者专业背景的垂直产品。</p>
+
+  <h2>八、验证与演示</h2>
+  <p>项目包含 25 项自动化测试（RAG 检索、工具调用、Agent 双分支、HTTP 接口冒烟测试），全部通过。无需任何 API Key 即可进入演示模式：RAG 检索与安全检查仍是真实工具调用，仅最终作答用模板合成，保证面试现场可稳定、完整地演示 Agent + RAG 流程。</p>
+  <p class="noindent">运行方式：<strong>python app.py</strong>，浏览器打开 http://localhost:8000。</p>
+
+  <h2>九、面试价值总结</h2>
+  <p>本项目适合应聘 AI 产品运营、AI 应用运营、AI 产品助理、Agent 应用等岗位，能够集中体现三方面能力：</p>
+  <ul>
+    <li><strong>产品判断力</strong>：从真实用户痛点出发，明确"解决什么、不解决什么"，并把专业方法论转化为产品规则；</li>
+    <li><strong>AI 应用能力</strong>：熟练运用 Prompt 工程、Agent 工作流与 RAG，理解能力边界，用工具与证据约束生成质量；</li>
+    <li><strong>落地与表达</strong>：零依赖可运行、有测试、有文档、有可演示界面，能把技术方案讲成用户价值。</li>
+  </ul>
+
+</section>
+</body>
+</html>

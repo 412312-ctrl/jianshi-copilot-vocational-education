@@ -1,0 +1,31 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px' }}>
+  <Box style={{ width: '100%', height: '100%' }}>
+    <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 14, color: '#0E7A52', fontWeight: 'bold', letterSpacing: 2, marginBottom: 10 }}>05 · 透明可信</Text>
+    <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 36, color: '#16211C', fontWeight: 'bold' }}>每一步都有依据，老师才敢用</Text>
+    <Box style={{ width: '100%', height: 1, background: '#CFE9DD', marginTop: 16, marginBottom: 30 }} />
+    <Box style={{ flexDirection: 'row', gap: 16, height: 400, alignItems: 'stretch' }}>
+      {[
+        { icon: 'route', t: '推理轨迹', d: '思考 → 调用工具 → 观察 → 作答，每一步在前端可见。', c: '#E8F5EF' },
+        { icon: 'book-open', t: '依据卡片', d: '展示命中了哪条关键词、哪条职教标准，可追溯。', c: '#DCEFE6' },
+        { icon: 'shield-alt', t: '安全预案', d: '命中实训风险即给处置建议与低风险替代方案。', c: '#CFE9DD' },
+      ].map((item, i) => (
+        <Box key={item.t} style={{ flex: 1, background: item.c, borderRadius: 14, padding: '26px 24px', justifyContent: 'center' }}>
+          <Box style={{ width: 60, height: 60, background: '#FFFFFF', borderRadius: 12, justifyContent: 'center', alignItems: 'center', marginBottom: 20 }}>
+            <FAIcon name={item.icon} style={{ fill: '#0E7A52', width: 30, height: 30 }} />
+          </Box>
+          <Text style={{ fontFamily: 'Arial', fontSize: 15, color: '#0E7A52', fontWeight: 'bold', marginBottom: 8 }}>STEP 0{i + 1}</Text>
+          <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 22, color: '#16211C', fontWeight: 'bold', marginBottom: 12 }}>{item.t}</Text>
+          <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 17, color: '#4A5A52', lineHeight: 1.6 }}>{item.d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16, background: '#16211C', borderRadius: 12, padding: '20px 26px', marginTop: 24 }}>
+      <FAIcon name='quote-left' style={{ fill: '#5BEAB4', width: 26, height: 26 }} />
+      <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 19, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.5 }}>教育场景里，老师必须知道 AI 的结论从哪来才敢用——透明不是炫技，是产品的信任基础。</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 14 }}>
+      <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 13, color: '#8A968F' }}>匠师 Copilot · 面试作品展示</Text>
+      <Text style={{ fontFamily: 'Arial', fontSize: 13, color: '#8A968F' }}>08</Text>
+    </Box>
+  </Box>
+</Slide>

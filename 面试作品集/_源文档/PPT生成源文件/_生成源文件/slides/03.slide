@@ -1,0 +1,30 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px' }}>
+  <Box style={{ width: '100%', height: '100%' }}>
+    <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 14, color: '#0E7A52', fontWeight: 'bold', letterSpacing: 2, marginBottom: 10 }}>01 · 问题洞察</Text>
+    <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 36, color: '#16211C', fontWeight: 'bold' }}>职教老师备课，卡在四个具体地方</Text>
+    <Box style={{ width: '100%', height: 1, background: '#CFE9DD', marginTop: 16, marginBottom: 34 }} />
+    <Box style={{ flexDirection: 'row', gap: 22, flex: 1 }}>
+      {[
+        { no: '01', icon: 'bullseye', t: '目标不可测量', d: '教案写“了解 / 掌握”，教完无法判断学生是否真的达成，教学与考核对不上。' },
+        { no: '02', icon: 'briefcase', t: '脱离岗位任务', d: '教学设计是孤立知识点，学生学完不知道能干什么，违背“做中学”。' },
+        { no: '03', icon: 'clipboard-check', t: '考核主观', d: '技能操作缺乏可打分的量规，凭印象给分、标准不一。' },
+        { no: '04', icon: 'shield-alt', t: '实训安全风险', d: '涉及设备、用电、化学品时，缺乏系统评估与替代方案。' },
+      ].map(item => (
+        <Box key={item.no} style={{ flex: 1, background: '#E8F5EF', borderRadius: 14, padding: '26px 22px', flexDirection: 'column' }}>
+          <Box style={{ width: 56, height: 56, background: '#FFFFFF', borderRadius: 12, justifyContent: 'center', alignItems: 'center', marginBottom: 22 }}>
+            <FAIcon name={item.icon} style={{ fill: '#0E7A52', width: 28, height: 28 }} />
+          </Box>
+          <Text style={{ fontFamily: 'Arial', fontSize: 16, color: '#0E7A52', fontWeight: 'bold', marginBottom: 10 }}>{item.no}</Text>
+          <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 23, color: '#16211C', fontWeight: 'bold', marginBottom: 14, lineHeight: 1.25 }}>{item.t}</Text>
+          <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 17, color: '#4A5A52', lineHeight: 1.65 }}>{item.d}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 26 }}>
+      <FAIcon name='lightbulb' style={{ fill: '#0E7A52', width: 24, height: 24 }} />
+      <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 18, color: '#16211C', fontWeight: 'bold' }}>通用 AI 写不了这些判断：它需要懂岗位任务、技能标准与实训规范。</Text>
+    </Box>
+    <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 13, color: '#8A968F', marginTop: 14 }}>匠师 Copilot · 面试作品展示</Text>
+    <Text style={{ fontFamily: 'Arial', fontSize: 13, color: '#8A968F', marginTop: 6, position: 'absolute', right: 60, bottom: 26 }}>03</Text>
+  </Box>
+</Slide>

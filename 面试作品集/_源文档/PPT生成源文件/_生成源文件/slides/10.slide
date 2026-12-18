@@ -1,0 +1,13 @@
+<Slide style={{ width: 1280, height: 720, background: '#16211C', padding: '0px' }}>
+  <Box style={{ position: 'relative', width: 1280, height: 720, padding: '88px 96px', justifyContent: 'center' }}>
+    <Box style={{ width: 64, height: 4, background: '#5BEAB4', marginBottom: 36 }} />
+    <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 62, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.35, marginBottom: 28 }}>把专业判断，<br />变成产品规则。</Text>
+    <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 24, color: '#B8C8C0', lineHeight: 1.7, width: 900, marginBottom: 48 }}>匠师 Copilot 解决的问题很小，也很具体：让职教老师备课有依据、考核有标准、实训有保障。<br />这就是我想做 AI 产品的方式——从真实场景出发，用专业判断构建壁垒。</Text>
+    <Box style={{ flexDirection: 'row', gap: 14 }}>
+      <Box style={{ padding: '10px 20px', background: '#24352C', borderRadius: 8 }}><Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 16, color: '#5BEAB4', fontWeight: 'bold' }}>感谢聆听 · Q&amp;A</Text></Box>
+      <Box style={{ padding: '10px 20px', background: '#24352C', borderRadius: 8 }}><Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 16, color: '#5BEAB4', fontWeight: 'bold' }}>欢迎现场演示</Text></Box>
+    </Box>
+    <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 15, color: '#8FA69B', position: 'absolute', left: 96, bottom: 44 }}>匠师 Copilot · 职教教学设计助手 · 求职作品集</Text>
+    <Text style={{ fontFamily: 'Arial', fontSize: 15, color: '#8FA69B', position: 'absolute', right: 96, bottom: 44 }}>10</Text>
+  </Box>
+</Slide>

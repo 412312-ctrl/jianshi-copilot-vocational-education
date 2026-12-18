@@ -1,0 +1,25 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px' }}>
+  <Box style={{ width: '100%', height: '100%', flexDirection: 'row' }}>
+    <Box style={{ width: 360, justifyContent: 'center' }}>
+      <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 72, color: '#16211C', fontWeight: 'bold', lineHeight: 1.1 }}>目录</Text>
+      <Text style={{ fontFamily: 'Arial', fontSize: 20, color: '#0E7A52', fontWeight: 'bold', letterSpacing: 4, marginTop: 12 }}>CONTENTS</Text>
+      <Box style={{ width: 56, height: 4, background: '#2EC58C', marginTop: 28 }} />
+      <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 17, color: '#5A665F', lineHeight: 1.7, marginTop: 28, width: 300 }}>从真实教学痛点出发，讲清一个 AI Agent 如何把专业方法论变成可用产品。</Text>
+    </Box>
+    <Box style={{ flex: 1, justifyContent: 'center', paddingLeft: 40 }}>
+      {[
+        { no: '01', name: '问题：职教备课的四个痛点', page: '03' },
+        { no: '02', name: '方案：一个懂职教的 Agent', page: '04' },
+        { no: '03', name: '能力：四大功能与技术架构', page: '05–06' },
+        { no: '04', name: '内核：专业方法论与透明可信', page: '07–08' },
+        { no: '05', name: '价值：三大亮点与下一步', page: '09–10' },
+      ].map(item => (
+        <Box key={item.no} style={{ flexDirection: 'row', alignItems: 'center', gap: 28, padding: '22px 0px', borderBottom: '1px solid #CFE9DD' }}>
+          <Text style={{ fontFamily: 'Arial', fontSize: 30, color: '#1E805B', fontWeight: 'bold', width: 60 }}>{item.no}</Text>
+          <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 24, color: '#16211C', fontWeight: 'bold', flex: 1 }}>{item.name}</Text>
+          <Text style={{ fontFamily: 'Arial', fontSize: 18, color: '#5A665F' }}>{item.page}</Text>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+</Slide>

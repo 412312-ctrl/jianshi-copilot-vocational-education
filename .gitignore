@@ -1,0 +1,46 @@
+# ============================================================
+# 根级 .gitignore —— 密钥/环境变量、Python 缓存、系统与编辑器文件
+# 注意：.env.example 是配置模板，必须保留并上传，不能忽略
+# ============================================================
+
+# ---- 真实环境变量与密钥（任意层级的 .env 均不提交，模板除外） ----
+.env
+.env.local
+.env.production
+.env.development
+.env.*.local
+**/.env
+**/.env.local
+**/.env.production
+**/.env.development
+!**/.env.example
+
+# ---- Python 缓存 / 字节码 / 打包产物 / 虚拟环境 ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# ---- 操作系统生成文件 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 编辑器 / IDE ----
+.idea/
+.vscode/
+*.swp
+
+# ------------------------------------------------------------
+# 说明：
+# 1) 面试作品集/_源文档 下的 .cache、.slidep、slidep.log 属于随作品集
+#    一并保留的 PPT 生成源文件与日志，本次按“完整保留原始文件夹层级与文件”
+#    的要求未在根级忽略；项目源码/.gitignore 中针对该子项目的规则继续有效。
+# 2) 若后续确需排除这些生成缓存，再按需追加规则并执行 git rm --cached。
+# ------------------------------------------------------------

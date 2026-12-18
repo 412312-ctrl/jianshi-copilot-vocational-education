@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>匠师 Copilot — 职教教学设计助手</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="teacher-page">
+    <!-- 顶部导航 -->
+    <nav class="teacher-nav">
+      <div class="nav-inner">
+        <a href="/" class="logo">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M4 20L14 6l10 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 20l5-7 5 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+          </svg>
+          <span>匠师 Copilot</span>
+        </a>
+        <div class="nav-links">
+          <a href="#features" class="nav-link">功能</a>
+          <a href="#quickstart" class="nav-link">快速开始</a>
+          <a href="/app.html" class="nav-link">工作台</a>
+          <a href="/intro.html" class="nav-link">项目介绍</a>
+        </div>
+        <a href="/app.html" class="btn-start">进入工作台</a>
+      </div>
+    </nav>
+
+    <!-- 欢迎区域 -->
+    <section class="welcome-section" id="quickstart">
+      <div class="welcome-inner">
+        <div class="welcome-badge">面向职业院校专业课教师 · 教学设计与评价助手</div>
+        <h1>匠师 Copilot</h1>
+        <p class="welcome-sub">把职教方法论，装进一个会备课的 Agent</p>
+        <p class="welcome-desc">
+          帮职教教师快速生成 BOPPPS 教学设计、审核教学内容、编制技能考核量规。<br/>
+          内嵌任务驱动、岗课赛证与实训安全知识库，生成结果有据可依、可直接进课堂。
+        </p>
+
+        <!-- 快速开始入口 -->
+        <div class="quickstart-box">
+          <h3>快速开始</h3>
+          <p>输入学段、课题和教学目标，立即生成一份 BOPPPS 教学设计</p>
+          <form class="quickstart-form" id="quickstartForm">
+            <div class="form-row">
+              <input type="text" id="qs-stage" placeholder="学段/专业（如：高职/产品设计）" value="高职 / 产品设计专业" />
+              <input type="text" id="qs-topic" placeholder="课题（如：标志设计）" value="标志设计" />
+            </div>
+            <div class="form-row">
+              <input type="text" id="qs-goal" placeholder="教学目标（如：能独立完成一个标志设计草案）" value="能独立完成一个标志设计草案并说明设计依据" />
+            </div>
+            <button type="submit" class="btn-generate">生成教学设计 →</button>
+          </form>
+          <p class="quickstart-example">示例：高职 · 标志设计 · 2课时 BOPPPS 设计</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 功能模块 -->
+    <section class="features-section" id="features">
+      <div class="section-header">
+        <h2>四大核心功能</h2>
+        <p>覆盖职教备课全流程：设计 → 审核 → 评价 → 诊断</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📐</div>
+          <h3>BOPPPS 教学设计</h3>
+          <p>依据职教教学法，生成含六环节的教学设计，并把真实岗位任务嵌入参与式学习环节，实现"做中学"。</p>
+          <div class="feature-scenarios">
+            <span class="scenario-tag">新课设计</span>
+            <span class="scenario-tag">任务驱动</span>
+            <span class="scenario-tag">理实一体化</span>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✅</div>
+          <h3>教学内容审核</h3>
+          <p>自动检查目标是否可测量、是否脱离岗位任务、是否符合学段认知，并评估实训安全风险给出替代方案。</p>
+          <div class="feature-scenarios">
+            <span class="scenario-tag">目标可测量</span>
+            <span class="scenario-tag">岗位适配</span>
+            <span class="scenario-tag">实训安全</span>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>技能考核量规</h3>
+          <p>生成实训任务单与可打分的评分量规，维度覆盖操作规范、成果质量与职业素养，形成教学评闭环。</p>
+          <div class="feature-scenarios">
+            <span class="scenario-tag">实训任务单</span>
+            <span class="scenario-tag">评分量规</span>
+            <span class="scenario-tag">配套练习</span>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔎</div>
+          <h3>技能薄弱点诊断</h3>
+          <p>把班级高频错误与学生原话转成"真会还是假会"的诊断题，直指只会照做、说不出依据的问题。</p>
+          <div class="feature-scenarios">
+            <span class="scenario-tag">变式题</span>
+            <span class="scenario-tag">辨析题</span>
+            <span class="scenario-tag">教学建议</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 知识库说明 -->
+    <section class="knowledge-section" id="knowledge">
+      <div class="section-header">
+        <h2>职教知识引擎</h2>
+        <p>基于职教课标与教学法人库增强，让生成内容有据可依</p>
+      </div>
+      <div class="knowledge-grid">
+        <div class="knowledge-card">
+          <div class="knowledge-icon">📖</div>
+          <h3>课标对齐</h3>
+          <p>内嵌专业教学标准要点与 BOPPPS、任务驱动、岗课赛证等职教方法论，结果可标注依据。</p>
+        </div>
+        <div class="knowledge-card">
+          <div class="knowledge-icon">🔒</div>
+          <h3>实训安全</h3>
+          <p>自动识别机械、用电、化学品等实训风险，给出处置建议与低风险替代方案。</p>
+        </div>
+        <div class="knowledge-card">
+          <div class="knowledge-icon">🎯</div>
+          <h3>岗位导向</h3>
+          <p>所有设计锚定真实岗位典型工作任务，突出"做中学"，避免脱离岗位的知识灌输。</p>
+        </div>
+        <div class="knowledge-card">
+          <div class="knowledge-icon">📋</div>
+          <h3>透明可信</h3>
+          <p>前端展示 Agent 推理轨迹与知识库来源，每个结论都可追溯，不做黑盒生成。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 开始使用 -->
+    <section class="cta-section">
+      <div class="cta-inner">
+        <h2>开始使用 匠师 Copilot</h2>
+        <p>无需注册，打开即用。当前为演示版本，配置模型密钥后可生成更贴合需求的方案。</p>
+        <a href="/app.html" class="btn-cta">进入 AI 工作台</a>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="teacher-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span>匠师 Copilot</span>
+          <span class="footer-tag">职教教学设计助手</span>
+        </div>
+        <div class="footer-links">
+          <a href="/app.html">工作台</a>
+          <a href="/intro.html">项目介绍</a>
+        </div>
+        <p class="footer-note">基于 LLM + Agent + RAG 技术构建 · 面向职业院校教师的真实备课需求设计</p>
+      </div>
+    </footer>
+
+    <script src="/landing.js"></script>
+  </body>
+</html>

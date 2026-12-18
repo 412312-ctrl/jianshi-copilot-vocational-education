@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="docx-page-size" content="A4">
+<title>匠师 Copilot 面试讲解要点</title>
+<style>
+  :root{
+    --ff-body:"宋体","SimSun",serif;
+    --ff-head:"黑体","SimHei",sans-serif;
+    --fs-body:12pt; --fs-h1:22pt; --fs-h2:15pt; --fs-h3:13pt;
+    --fs-cover:30pt; --fs-cover-sub:16pt; --fs-small:10.5pt; --fs-note:11pt;
+    --color-text:#1a1d24; --color-muted:#4a5361; --color-brand:#1f7a5a;
+    --color-brand-light:#eaf5f0; --color-line:#d8e2dc;
+    --ink:var(--color-text); --sub:var(--color-muted); --brand:var(--color-brand); --brand-light:var(--color-brand-light); --line:var(--color-line);
+  }
+  @page { size: A4; margin: 2.4cm 2.2cm 2.2cm 2.2cm;
+    @top-center { content: "匠师 Copilot · 面试讲解要点"; }
+    @bottom-center { content: counter(page); } }
+  section[role="cover"] { page: cover; }
+  section[role="body"] { page: body; }
+  @page cover { @top-center { content: none; } @bottom-center { content: none; } }
+  body{font-family:var(--ff-body);font-size:var(--fs-body);color:var(--ink);line-height:1.75;}
+  h1,h2,h3{font-family:var(--ff-head);color:var(--ink);}
+  h1{font-size:var(--fs-h1);} h2{font-size:var(--fs-h2);margin-top:1.2em;margin-bottom:0.5em;border-left:4px solid var(--brand);padding-left:10px;}
+  h3{font-size:var(--fs-h3);margin-top:0.9em;margin-bottom:0.35em;}
+  p{text-indent:2em;margin:0.4em 0;} p.noindent{text-indent:0;}
+  ul,ol{margin:0.4em 0;} li{margin:0.15em 0;}
+  table{border-collapse:collapse;width:100%;margin:0.8em 0;font-size:var(--fs-small);}
+  th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;}
+  th{background:var(--brand-light);font-family:var(--ff-head);font-weight:bold;}
+  caption{font-family:var(--ff-head);font-size:var(--fs-note);margin-bottom:4px;text-align:left;}
+  .cover-title{font-family:var(--ff-head);font-size:var(--fs-cover);color:var(--brand);text-align:center;margin-top:5.5cm;text-indent:0;}
+  .cover-sub{font-size:var(--fs-cover-sub);text-align:center;color:var(--sub);margin-top:0.6cm;text-indent:0;}
+  .cover-meta{font-size:var(--fs-body);text-align:center;color:var(--sub);margin-top:4.2cm;text-indent:0;line-height:2;}
+  .note{background:var(--brand-light);border-left:4px solid var(--brand);padding:10px 14px;margin:0.8em 0;text-indent:0;font-size:var(--fs-note);}
+  script-line{font-family:var(--ff-body);}
+</style>
+</head>
+<body>
+
+<section role="cover">
+  <p class="cover-title">面试讲解要点</p>
+  <p class="cover-sub">匠师 Copilot · 职教教学设计助手</p>
+  <p class="cover-meta">
+    求职作品集 · 面试话术与问答准备<br>
+    适用岗位：AI 产品运营 / AI 应用运营 / AI 产品助理 / Agent 应用实习
+  </p>
+</section>
+
+<section role="body" data-page-restart="1">
+
+  <h2>一、30 秒项目自我介绍</h2>
+  <div class="note">面试开场，用这段把项目讲清楚、讲出价值，控制在 30 秒左右。</div>
+  <p>"我做了一个叫匠师 Copilot 的职教教学设计助手，面向职业院校专业课教师。它解决的是一个很具体的痛点：老师备课时常把目标写成'了解、掌握'，不可测量，教学设计脱离真实岗位任务，技能考核也没法客观打分。我用 LLM + Agent 工作流 + 知识库 RAG 搭了一个工具，把 BOPPPS、任务驱动、课程思政这些职教方法论固化进去，能自动生成教学设计、审核内容、生成可打分的技能量规，并且把推理轨迹和依据都展示出来。它零依赖、可离线演示，还配了 25 个测试。"</p>
+
+  <h2>二、STAR 叙事结构（讲清"我为什么这么做"）</h2>
+  <table>
+    <caption>表 1　项目的 STAR 讲述框架</caption>
+    <thead><tr><th>环节</th><th>讲述要点</th><th>参考话术</th></tr></thead>
+    <tbody>
+      <tr><td>S 情境</td><td>职教教师备课门槛高，通用 AI 解决不了专业判断</td><td>"职教老师备课和普教不一样，要对接岗位任务、要做实训、要按技能标准考核，这些是通用 AI 不懂的。"</td></tr>
+      <tr><td>T 任务</td><td>做一个懂职教、有依据、可演示的备课 Agent</td><td>"我想验证的是：能不能把教育专业方法论变成 AI 产品的核心竞争力。"</td></tr>
+      <tr><td>A 行动</td><td>提炼四大痛点 → 设计四功能 → 用 Agent+RAG 落地 → 建职教知识库 → 透明化推理</td><td>"我没有直接让 AI 写教案，而是先设计规则：目标必须可测量、任务必须锚定岗位、量规必须可打分、实训必须评估安全，再让 Agent 按这些规则生成。"</td></tr>
+      <tr><td>R 结果</td><td>可运行产品 + 25 项测试通过 + 完整文档 + 专业壁垒</td><td>"最终是一个能现场演示的产品，面试时我最想讲的是：它的差异化不在技术，而在专业判断的产品化。"</td></tr>
+    </tbody>
+  </table>
+
+  <h2>三、三大亮点（重点展开）</h2>
+  <h3>亮点 1：把专业方法论产品化，而不是堆技术</h3>
+  <p>我的专业背景是职业技术教育，这个项目的核心壁垒不是用了多复杂的模型，而是把 BOPPPS 六环节、任务驱动、表现性评价量规、课程思政这些方法论，变成 Agent 必须遵守的工作流和输出格式。这是纯技术背景的人做不出来的——这就是我的不可替代性。</p>
+  <h3>亮点 2：透明可信的 Agent，而不是黑盒生成</h3>
+  <p>每项结果都展示推理轨迹、知识库依据卡片和实训安全预案。我做这个设计是因为教育场景里，老师必须知道 AI 的结论从哪来才敢用。技术上我用 RAG 检索加 function calling 实现，让生成"有据可依"，这在产品上就是信任感。</p>
+  <h3>亮点 3：零依赖、可离线演示、有测试</h3>
+  <p>服务端只用 Python 标准库，不用装任何包；没有密钥时自动进演示模式，RAG 和安全检查仍真实运行，面试现场打开就能演示完整流程。我还写了 25 个测试保证质量。这体现的是落地能力和工程素养。</p>
+
+  <h2>四、可能被问到的问题与回答思路</h2>
+  <table>
+    <caption>表 2　高频追问与回答要点</caption>
+    <thead><tr><th>面试官可能问</th><th>回答要点</th></tr></thead>
+    <tbody>
+      <tr><td>这个和直接用 ChatGPT 写教案有什么区别？</td><td>通用 AI 会照着写"了解/掌握"，不懂目标可测量、岗位锚定、量规分级和安全评估。我把这些专业规则固化进提示词和工作流，输出是可直接用的结构化成果，且每一步有依据。</td></tr>
+      <tr><td>为什么用稀疏检索而不是向量检索？</td><td>教育场景要求可追溯、可解释，稀疏检索能明确展示命中了哪个关键词、哪条标准；同时零依赖、可离线，演示稳定。后续要更强的语义匹配，可以在检索接口处替换实现，对外不变。</td></tr>
+      <tr><td>Agent 和普通的提示词调用有什么不同？</td><td>Agent 会先规划，再按需调用工具获取证据，然后综合作答，是一个"思考—工具—观察—作答"的循环；普通提示词是一次性生成。前端还能看到完整轨迹。</td></tr>
+      <tr><td>没有 API Key 时还能演示吗？</td><td>能。演示模式下工具调用照常真实运行，只有最终文本用模板合成，所以 Agent 和 RAG 的完整流程都能展示，这正是为面试现场稳定性做的降级设计。</td></tr>
+      <tr><td>这是你自己做的还是改的开源项目？</td><td>诚实说明：底层架构借鉴了开源项目 ScienceCopilot 的四层设计和透明推理理念（MIT），但产品定位、四大功能、知识库、提示词、界面全部面向职教重构，是"取骨架、换内核"的二次创新。我会在 README 里明确标注来源。</td></tr>
+      <tr><td>如果继续迭代，你会做什么？</td><td>三个方向：一是接入真实的职业院校课程标准和专业素材，让依据更准；二是加多 Agent 协作（设计 Agent / 审核 Agent / 评价 Agent 分工）；三是做效果评测集，用真实课堂反馈验证生成质量。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>五、现场演示脚本（建议顺序）</h2>
+  <ol>
+    <li>打开首页，30 秒讲清"它解决什么问题、给谁用"；</li>
+    <li>进入工作台，选"BOPPPS 教学设计"，用默认的"高职·标志设计"案例；</li>
+    <li>点生成，让面试官看到右侧依次出现职教依据卡片、推理轨迹和最终结果；</li>
+    <li>重点指读：参与式学习环节里的岗位任务、课程思政融入点、课标依据；</li>
+    <li>再演示"教学内容审核"，输入"让学生了解 BOPPPS"，展示它如何指出目标不可测量并给出改写；</li>
+    <li>最后打开项目介绍页，讲四层架构和专业内核。</li>
+  </ol>
+  <div class="note">演示小贴士：演示模式无需密钥，全程稳定；如果面试官追问技术细节，就顺着"依据卡片 → 推理轨迹 → 工具调用"的顺序展开，把话题引到你熟悉的教育产品逻辑上。</div>
+
+  <h2>六、一页纸总结（可默记）</h2>
+  <p class="noindent"><strong>做了什么</strong>：面向职教教师的 BOPPPS 教学设计 Agent，四大功能覆盖备课全流程。</p>
+  <p class="noindent"><strong>解决什么</strong>：目标不可测量、脱离岗位、考核主观、实训安全四大痛点。</p>
+  <p class="noindent"><strong>靠什么实现</strong>：LLM + Prompt（内嵌职教方法论）+ Agent 工具调用 + 职教知识库 RAG。</p>
+  <p class="noindent"><strong>凭什么是我的</strong>：职业技术教育专业背景，把方法论变成产品规则，这是技术壁垒之外的专业壁垒。</p>
+  <p class="noindent"><strong>怎么证明</strong>：零依赖可运行、25 项测试通过、完整文档、可现场演示。</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px' }}>
+  <Box style={{ width: '100%', height: '100%' }}>
+    <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 14, color: '#0E7A52', fontWeight: 'bold', letterSpacing: 2, marginBottom: 10 }}>02 · 核心能力</Text>
+    <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 36, color: '#16211C', fontWeight: 'bold' }}>四大功能，覆盖备课到评价全流程</Text>
+    <Box style={{ width: '100%', height: 1, background: '#CFE9DD', marginTop: 16, marginBottom: 28 }} />
+    <Box style={{ flexDirection: 'row', gap: 20, flex: 1 }}>
+      <Box style={{ width: 570, flexDirection: 'column', gap: 20 }}>
+        {[
+          { no: '01', icon: 'project-diagram', t: 'BOPPPS 教学设计', api: '/api/design', d: '六环节设计，参与式学习内嵌真实岗位任务，附教学法依据与课程思政融入点。' },
+          { no: '02', icon: 'check-double', t: '教学内容审核', api: '/api/audit', d: '检查目标可测量性、岗位适配度与学段认知，评估实训安全并给出推荐表达。' },
+        ].map(item => (
+          <Box key={item.no} style={{ flex: 1, flexDirection: 'row', gap: 20, background: '#E8F5EF', borderRadius: 14, padding: '24px' }}>
+            <Box style={{ width: 64, height: 64, background: '#FFFFFF', borderRadius: 12, justifyContent: 'center', alignItems: 'center' }}>
+              <FAIcon name={item.icon} style={{ fill: '#0E7A52', width: 32, height: 32 }} />
+            </Box>
+            <Box style={{ flex: 1 }}>
+              <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 22, color: '#16211C', fontWeight: 'bold' }}>{item.t}</Text>
+                <Text style={{ fontFamily: 'Arial', fontSize: 13, color: '#0E7A52', background: '#FFFFFF', padding: '3px 8px', borderRadius: 6 }}>{item.api}</Text>
+              </Box>
+              <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 17, color: '#4A5A52', lineHeight: 1.6 }}>{item.d}</Text>
+            </Box>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ width: 570, flexDirection: 'column', gap: 20 }}>
+        {[
+          { no: '03', icon: 'clipboard-list', t: '技能考核量规', api: '/api/rubric', d: '实训任务单 + 四级评分量规（含职业素养与安全维度）+ 配套练习。' },
+          { no: '04', icon: 'search-plus', t: '技能薄弱点诊断', api: '/api/diagnose', d: '把高频错误转成变式题、辨析题与操作题，区分“真会”与“照做会”。' },
+        ].map(item => (
+          <Box key={item.no} style={{ flex: 1, flexDirection: 'row', gap: 20, background: '#E8F5EF', borderRadius: 14, padding: '24px' }}>
+            <Box style={{ width: 64, height: 64, background: '#FFFFFF', borderRadius: 12, justifyContent: 'center', alignItems: 'center' }}>
+              <FAIcon name={item.icon} style={{ fill: '#0E7A52', width: 32, height: 32 }} />
+            </Box>
+            <Box style={{ flex: 1 }}>
+              <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 22, color: '#16211C', fontWeight: 'bold' }}>{item.t}</Text>
+                <Text style={{ fontFamily: 'Arial', fontSize: 13, color: '#0E7A52', background: '#FFFFFF', padding: '3px 8px', borderRadius: 6 }}>{item.api}</Text>
+              </Box>
+              <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 17, color: '#4A5A52', lineHeight: 1.6 }}>{item.d}</Text>
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 14 }}>
+      <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 13, color: '#8A968F' }}>匠师 Copilot · 面试作品展示</Text>
+      <Text style={{ fontFamily: 'Arial', fontSize: 13, color: '#8A968F' }}>05</Text>
+    </Box>
+  </Box>
+</Slide>

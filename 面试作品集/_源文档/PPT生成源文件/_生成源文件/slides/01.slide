@@ -1,0 +1,27 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '0px' }}>
+  <Box style={{ position: 'relative', width: 1280, height: 720, flexDirection: 'row' }}>
+    <Box style={{ width: 92, height: 720, background: '#16211C', justifyContent: 'space-between', alignItems: 'center', padding: '40px 0px' }}>
+      <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 20, color: '#5BEAB4', fontWeight: 'bold', writingMode: 'vertical-rl', letterSpacing: 4 }}>职教教学设计助手</Text>
+      <Text style={{ fontFamily: 'Arial', fontSize: 18, color: '#7C8C84', writingMode: 'vertical-rl', letterSpacing: 3 }}>AI AGENT · 2026</Text>
+    </Box>
+    <Box style={{ width: 1188, height: 720, padding: '96px 88px 72px 88px', justifyContent: 'center' }}>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 16, marginBottom: 40 }}>
+        <Box style={{ width: 44, height: 4, background: '#2EC58C' }} />
+        <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 18, color: '#0E7A52', fontWeight: 'bold', letterSpacing: 2 }}>求职作品集 · 项目展示</Text>
+      </Box>
+      <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 88, color: '#16211C', fontWeight: 'bold', lineHeight: 1.12, marginBottom: 8 }}>匠师 Copilot</Text>
+      <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 20, marginBottom: 40 }}>
+        <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 40, color: '#1E805B', fontWeight: 'bold', lineHeight: 1.2 }}>把职教方法论，装进一个会备课的 AI Agent</Text>
+      </Box>
+      <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 20, color: '#5A665F', lineHeight: 1.7, width: 940, marginBottom: 52 }}>
+        面向职业院校专业课教师｜把 BOPPPS、任务驱动、课程思政这些方法论固化进 AI 工作流<br />
+        帮老师完成「教学设计 → 内容审核 → 技能考核 → 薄弱点诊断」全流程
+      </Text>
+      <Box style={{ flexDirection: 'row', gap: 12, flexWrap: 'wrap' }}>
+        <Box style={{ padding: '10px 20px', background: '#E8F5EF', borderRadius: 8 }}><Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 16, color: '#0E7A52', fontWeight: 'bold' }}>LLM + Agent + RAG</Text></Box>
+        <Box style={{ padding: '10px 20px', background: '#E8F5EF', borderRadius: 8 }}><Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 16, color: '#0E7A52', fontWeight: 'bold' }}>零依赖 · 可离线演示</Text></Box>
+        <Box style={{ padding: '10px 20px', background: '#E8F5EF', borderRadius: 8 }}><Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 16, color: '#0E7A52', fontWeight: 'bold' }}>25 项测试通过</Text></Box>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

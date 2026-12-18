@@ -1,0 +1,34 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', padding: '60px' }}>
+  <Box style={{ width: '100%', height: '100%' }}>
+    <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 14, color: '#0E7A52', fontWeight: 'bold', letterSpacing: 2, marginBottom: 10 }}>03 · 技术架构</Text>
+    <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 36, color: '#16211C', fontWeight: 'bold' }}>四层结构，服务端零第三方依赖</Text>
+    <Box style={{ width: '100%', height: 1, background: '#CFE9DD', marginTop: 16, marginBottom: 26 }} />
+    <Box style={{ flexDirection: 'row', gap: 24, height: 448 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+        {[
+          { layer: 'L1', t: '前端交互', c: '#E8F5EF', items: '首页 / 工作台 / 介绍页 · SSE 流式渲染 · 推理轨迹与依据卡片可视化 · 历史与导出' },
+          { layer: 'L2', t: 'HTTP 服务', c: '#DCEFE6', items: 'Python 标准库 http.server · 四个 /api 接口 · SSE 流式推送 · 零依赖' },
+          { layer: 'L3', t: 'Agent 编排', c: '#CFE9DD', items: 'ReAct 循环：规划 → 工具调用 → 观察 → 作答 · 真实模型与演示双分支' },
+          { layer: 'L4', t: '工具 + 知识库', c: '#BFE0D0', items: '检索工具 / 安全工具 · 职教课标库 · 实训安全规则库 · 稀疏检索 + 学段匹配' },
+        ].map(item => (
+          <Box key={item.layer} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 24, background: item.c, borderRadius: 12, padding: '18px 24px' }}>
+            <Text style={{ fontFamily: 'Arial', fontSize: 30, color: '#0E7A52', fontWeight: 'bold', width: 60 }}>{item.layer}</Text>
+            <Box style={{ width: 180 }}>
+              <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 21, color: '#16211C', fontWeight: 'bold' }}>{item.t}</Text>
+            </Box>
+            <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 16, color: '#4A5A52', lineHeight: 1.55, flex: 1 }}>{item.items}</Text>
+          </Box>
+        ))}
+      </Box>
+      <Box style={{ width: 268, background: '#16211C', borderRadius: 14, padding: '28px 24px', justifyContent: 'center' }}>
+        <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 15, color: '#5BEAB4', fontWeight: 'bold', letterSpacing: 2, marginBottom: 18 }}>设计取舍</Text>
+        <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 17, color: '#FFFFFF', lineHeight: 1.7 }}>用稀疏检索替代向量检索，命中了哪个关键词、哪条标准都能说清楚。</Text>
+        <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 17, color: '#FFFFFF', lineHeight: 1.7, marginTop: 16 }}>面试现场没有密钥也能跑完整流程，演示稳定。</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 16 }}>
+      <Text style={{ fontFamily: 'Arial', eaFontFamily: 'Microsoft YaHei', fontSize: 13, color: '#8A968F' }}>匠师 Copilot · 面试作品展示</Text>
+      <Text style={{ fontFamily: 'Arial', fontSize: 13, color: '#8A968F' }}>06</Text>
+    </Box>
+  </Box>
+</Slide>

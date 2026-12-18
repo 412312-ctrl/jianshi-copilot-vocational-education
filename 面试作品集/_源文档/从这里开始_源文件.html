@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="docx-page-size" content="A4">
+<title>从这里开始 · 匠师 Copilot 项目文件夹说明</title>
+<style>
+  :root{
+    --ff-body:"宋体","SimSun",serif;
+    --ff-head:"黑体","SimHei",sans-serif;
+    --fs-body:12pt; --fs-h1:22pt; --fs-h2:15pt; --fs-small:11pt;
+    --fs-cover:30pt; --fs-cover-sub:15pt; --fs-note:11pt;
+    --color-text:#1a1d24; --color-muted:#4a5361; --color-brand:#1f7a5a;
+    --color-brand-light:#eaf5f0; --color-line:#d8e2dc; --color-code-bg:#f3f5f4;
+    --ff-code:"Consolas","Courier New",monospace;
+    --ink:var(--color-text); --sub:var(--color-muted); --brand:var(--color-brand); --brand-light:var(--color-brand-light); --line:var(--color-line);
+  }
+  @page { size: A4; margin: 2.2cm 2.2cm 2.0cm 2.2cm;
+    @top-center { content: "从这里开始 · 项目文件夹说明"; }
+    @bottom-center { content: counter(page); } }
+  section[role="cover"] { page: cover; }
+  section[role="body"] { page: body; }
+  @page cover { @top-center { content: none; } @bottom-center { content: none; } }
+  body{font-family:var(--ff-body);font-size:var(--fs-body);color:var(--ink);line-height:1.7;}
+  h1,h2{font-family:var(--ff-head);color:var(--ink);}
+  h1{font-size:var(--fs-h1);} h2{font-size:var(--fs-h2);margin-top:1em;margin-bottom:0.5em;border-left:4px solid var(--brand);padding-left:10px;}
+  p{margin:0.4em 0;text-indent:2em;} p.noindent{text-indent:0;}
+  ul,ol{margin:0.4em 0;padding-left:1.6em;} li{margin:0.2em 0;}
+  table{border-collapse:collapse;width:100%;margin:0.8em 0;font-size:var(--fs-small);}
+  th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;}
+  th{background:var(--brand-light);font-family:var(--ff-head);font-weight:bold;}
+  .cover-title{font-family:var(--ff-head);font-size:var(--fs-cover);color:var(--brand);text-align:center;margin-top:6cm;text-indent:0;}
+  .cover-sub{font-size:var(--fs-cover-sub);text-align:center;color:var(--sub);margin-top:0.6cm;text-indent:0;}
+  .cover-meta{font-size:var(--fs-body);text-align:center;color:var(--sub);margin-top:4cm;text-indent:0;line-height:2;}
+  .note{background:var(--brand-light);border-left:4px solid var(--brand);padding:10px 14px;margin:0.8em 0;text-indent:0;font-size:var(--fs-note);}
+  code{font-family:var(--ff-code);font-size:var(--fs-note);background:var(--color-code-bg);padding:1px 4px;border-radius:3px;}
+</style>
+</head>
+<body>
+
+<section role="cover">
+  <p class="cover-title">从这里开始</p>
+  <p class="cover-sub">匠师 Copilot · 项目文件夹使用说明</p>
+  <p class="cover-meta">
+    一页纸看懂：这个文件夹里有什么、面试该看哪里<br>
+    先看这一页，再看「面试作品集」里的 01 导航
+  </p>
+</section>
+
+<section role="body" data-page-restart="1">
+
+  <h2>这个文件夹只有两个子文件夹</h2>
+  <div class="note">你之前看到的一堆看不懂的英文文件（<code>app.py</code>、<code>rag.py</code>、<code>kb</code>、<code>public</code> 等）是<b>程序源码</b>，已经全部收进「项目源码」文件夹。<b>面试不需要打开它们</b>，你只要会用「面试作品集」就够了。</div>
+  <table>
+    <caption>表 1　两个文件夹分别是什么</caption>
+    <thead><tr><th>文件夹</th><th>里面是什么</th><th>你要不要看</th></tr></thead>
+    <tbody>
+      <tr><td><b>面试作品集</b></td><td>面试要用的全部材料：导航、PPT、说明书、讲稿、截图，都排好了 01–05 编号</td><td><b>★ 面试就看这里</b></td></tr>
+      <tr><td>项目源码</td><td>程序的"发动机"：Python 代码、知识库、网页文件、测试。负责让项目能跑起来</td><td>平时不用看；面试官问技术实现时，我才需要带你翻</td></tr>
+    </tbody>
+  </table>
+
+  <h2>面试怎么准备（照这个顺序）</h2>
+  <ol>
+    <li>打开「面试作品集」→ <b>先看 01 面试导航</b>（一页纸，讲清整个作品集怎么用）；</li>
+    <li>投屏用 <b>02 现场展示 PPT</b>（10 页，面试官说"介绍下你的项目"时放这个）；</li>
+    <li>面试官深挖细节时，翻 <b>03 项目设计说明书</b> 或 <b>04 面试讲解要点</b>；</li>
+    <li>现场不方便启动程序时，用 <b>05 演示截图</b> 代替。</li>
+  </ol>
+
+  <h2>想现场演示程序怎么做</h2>
+  <p class="noindent">进入「项目源码」文件夹，在地址栏输入 <code>cmd</code> 回车打开命令行，然后：</p>
+  <ol>
+    <li>输入 <code>python app.py</code> 回车；</li>
+    <li>浏览器打开 <code>http://localhost:8000</code>；</li>
+    <li>无需安装任何东西、无需密钥，直接能演示。</li>
+  </ol>
+  <div class="note">如果演示时遇到问题，把这个文件夹整体发给我，我来帮你排查。源码已验证：25 项测试全部通过，首页和接口都正常。</div>
+
+  <h2>一句话记住这个作品集</h2>
+  <p>这是一个面向职业院校教师的 AI 备课助手，把 BOPPPS、任务驱动、课程思政这些职教方法论固化进 AI，帮老师完成教学设计、内容审核、技能考核、薄弱点诊断。它的壁垒不在技术，而在把教育专业判断变成了产品规则——这正是你的专业背景的价值。</p>
+
+</section>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>工作台 — 匠师 Copilot</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="teacher-app-page">
+    <!-- 顶部导航 -->
+    <nav class="teacher-app-nav">
+      <div class="nav-inner">
+        <a href="/" class="app-logo">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+            <path d="M4 20L14 6l10 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 20l5-7 5 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+          </svg>
+          <span>匠师 Copilot</span>
+        </a>
+        <span class="nav-divider">/</span>
+        <span class="nav-current">工作台</span>
+        <div class="nav-right">
+          <span class="status-pill" id="engineStatus">
+            <span class="status-dot"></span>
+            <span class="status-text">检测中…</span>
+          </span>
+          <button class="nav-btn" id="openHistory">历史记录</button>
+          <a href="/" class="nav-btn">首页</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 工作台主体 -->
+    <main class="teacher-main">
+      <!-- 欢迎区（仅首次显示） -->
+      <header class="work-welcome" id="workWelcome">
+        <h1>欢迎来到 匠师 Copilot 工作台</h1>
+        <p>选择一个工具开始备课，或从历史记录中恢复之前的工作</p>
+      </header>
+
+      <!-- 工具选择区 -->
+      <section class="tools-section" id="toolsSection">
+        <div class="tools-grid">
+          <div class="tool-card" data-mode="design">
+            <div class="tool-icon">📐</div>
+            <h3>BOPPPS 教学设计</h3>
+            <p class="tool-desc">生成六环节教学设计，嵌入真实岗位任务</p>
+            <div class="tool-scenarios">
+              <span>新课设计</span>
+              <span>任务驱动</span>
+              <span>理实一体化</span>
+            </div>
+            <button class="tool-btn">开始设计 →</button>
+          </div>
+          <div class="tool-card" data-mode="audit">
+            <div class="tool-icon">✅</div>
+            <h3>教学内容审核</h3>
+            <p class="tool-desc">核对目标可测量性、岗位适配与实训安全</p>
+            <div class="tool-scenarios">
+              <span>可测量目标</span>
+              <span>岗位适配</span>
+              <span>实训安全</span>
+            </div>
+            <button class="tool-btn">开始审核 →</button>
+          </div>
+          <div class="tool-card" data-mode="rubric">
+            <div class="tool-icon">📊</div>
+            <h3>技能考核量规</h3>
+            <p class="tool-desc">生成实训任务单、评分量规与配套练习</p>
+            <div class="tool-scenarios">
+              <span>实训任务单</span>
+              <span>评分量规</span>
+              <span>教评闭环</span>
+            </div>
+            <button class="tool-btn">开始生成 →</button>
+          </div>
+          <div class="tool-card" data-mode="diagnose">
+            <div class="tool-icon">🔎</div>
+            <h3>技能薄弱点诊断</h3>
+            <p class="tool-desc">把高频错误转成"真会还是假会"的诊断题</p>
+            <div class="tool-scenarios">
+              <span>变式诊断</span>
+              <span>辨析题</span>
+              <span>教学建议</span>
+            </div>
+            <button class="tool-btn">开始诊断 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 工作区（动态渲染） -->
+      <section class="workspace-section" id="workspaceSection"></section>
+    </main>
+
+    <!-- 历史记录抽屉 -->
+    <div class="overlay" id="overlay"></div>
+    <aside class="history-drawer" id="historyDrawer">
+      <div class="history-head">
+        <h2>历史记录</h2>
+        <div class="history-actions">
+          <button class="ghost-btn" id="clearHistory">清空</button>
+          <button class="ghost-btn" id="closeHistory">关闭</button>
+        </div>
+      </div>
+      <p class="history-tip">记录保存在本机浏览器，不会上传。可点击恢复、删除。</p>
+      <div id="historyList" class="history-list"></div>
+    </aside>
+
+    <!-- 反馈浮窗 -->
+    <div class="feedback-widget" id="feedbackWidget">
+      <button class="feedback-toggle" id="feedbackToggle">💬 反馈</button>
+      <div class="feedback-panel" id="feedbackPanel">
+        <h4>这个结果有帮助吗？</h4>
+        <div class="feedback-options">
+          <button class="feedback-btn" data-rating="helpful">👍 有帮助</button>
+          <button class="feedback-btn" data-rating="needs-fix">⚠️ 需要修改</button>
+          <button class="feedback-btn" data-rating="not-fit">❌ 不符合需求</button>
+        </div>
+        <textarea class="feedback-text" id="feedbackText" placeholder="补充说明（可选）：例如希望增加什么内容、哪里不符合教学需求…" rows="3"></textarea>
+        <div class="feedback-actions">
+          <button class="feedback-submit" id="feedbackSubmit">提交反馈</button>
+          <button class="feedback-cancel" id="feedbackCancel">取消</button>
+        </div>
+        <p class="feedback-note">您的反馈将帮助我们改进产品</p>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
