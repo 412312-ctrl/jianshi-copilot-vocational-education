@@ -5,7 +5,7 @@
 - **仓库地址**：<https://github.com/412312-ctrl/jianshi-copilot-vocational-education>
 - **技术关键词**：Python 标准库零依赖 · HTTP + SSE 流式输出 · LLM（DeepSeek / OpenAI 兼容接口）· Prompt Engineering · ReAct Agent 工作流 · 稀疏检索 RAG · 原生 HTML/CSS/JS
 - **运行门槛**：Python 3.10+（开发机 Python 3.13 / 3.14 实测通过；Render 使用平台 Python 3 运行时，项目零第三方依赖）；**不配置任何 API Key 也能以「演示模式」离线完整运行**。
-- **🌐 在线演示（Render 免费实例，已部署并通过公网验证）**：<https://jianshi-copilot.onrender.com> —— 打开即用；未配置大模型密钥时自动运行「演示模式」，教学设计 / 内容审核 / 考核量规 / 薄弱点诊断四大功能均可完整走通。免费实例闲置会休眠，首次打开可能等待约 30–60 秒冷启动。
+- **🌐 在线演示（Render 免费实例，已部署并通过公网验证）**：<https://jianshi-copilot.onrender.com> —— 打开即用；未配置大模型密钥时自动运行「演示模式」，教学设计 / 内容审核 / 考核量规 / 薄弱点诊断四大功能均可完整走通。免费实例闲置会休眠，首次打开可能等待约 50 秒甚至更久的冷启动（Render 官方提示可能延迟 50 秒以上）。
 - **来源声明**：本项目是在开源项目 [Zhf0826/ScienceCopilot](https://github.com/Zhf0826/ScienceCopilot)（小学科学教师 AI 助手）基础上进行**二次开发**的职业教育版本，详见第八节《来源与二次开发说明》。
 
 ---
@@ -320,8 +320,8 @@ OK
 
 ### 9.1 已上线的演示地址
 
-- **线上地址**：<https://jianshi-copilot.onrender.com>（Render 免费 Web Service，服务名 `jianshi-copilot`，Python 3 运行时，Oregon 区域，由根 Blueprint 托管，跟随 `main` 分支推送自动部署）。
-- **上线版本**：提交 `590f091`，部署耗时约 38 秒，控制台状态 Live。
+- **线上地址**：<https://jianshi-copilot.onrender.com>（Render 免费 Web Service，服务名 `jianshi-copilot`，Python 3 运行时，Oregon 区域，由仓库根 Blueprint 创建并托管；启动命令 `python render_start.py`，健康检查路径 `/`）。
+- **首次上线**：Blueprint 基于提交 `590f091` 一次性部署成功（构建 + 启动约 38 秒），控制台状态 Live；之后 `main` 分支更新可重新部署，线上实际运行的提交以 Render 控制台 Deploys 页的 Live 记录为准（纯文档提交不影响运行时代码）。
 - **公网验收结果**：`/`、`/app.html`、`/styles.css`、`/app.js` 均返回 200；`GET /api/status` 返回 `"demo": true`；经公网对 `/api/design` 发起 POST，返回 `text/event-stream`，完整收到 `type=done` 结束事件，BOPPPS 成稿、RAG 课标/安全依据与安全检查均正常；并经多个境外外部节点（巴西、加拿大、德国、俄罗斯、美国）HTTP 200 验证匿名可访问。
 
 ### 9.2 为什么仓库根还有一个 render.yaml 和 render_start.py
@@ -347,6 +347,8 @@ OK
 2. **Root Directory 留空**（不要填中文目录名）；Build Command 填 `echo skip`；Start Command 填 `python render_start.py`；Health Check Path 填 `/`；Instance Type 选 **Free**；
 3. 环境变量添加 `HOST=0.0.0.0`；**不要手动设置 `PORT`**（Render 自动注入）；
 4. 点击 **Create Web Service**，等待构建与健康检查通过。
+
+> **关于自动部署与手动发布**：Blueprint 创建的服务，其 Auto-Deploy 由根 `render.yaml` 的 `autoDeploy` 字段统一管理，控制台开关可能显示为禁用；若向 `main` 推送后 Deploys 页没有自动出现新部署（例如仓库以 Public Git URL 而非 GitHub App 方式接入时可能没有推送 Webhook），在服务页右上角点击 **Manual Deploy → Deploy latest commit** 即可手动拉取最新 `main` 发布。部署期间旧版本继续提供服务，新版本健康检查通过后自动切换。Settings → Deploy 页还提供该服务专属的 Deploy Hook（属于机密地址，**切勿提交到公开仓库或写进 README**）。
 
 ### 9.4 接入真实大模型（可选）
 
